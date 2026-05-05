@@ -36,7 +36,7 @@ router.post('/login', async( req , res ) => {
         // pass the data you want to be token
         const accessToken = sign({username : user.username, id : user.id}, "importantsecret")//you may use any random word to secure the token
         // if the password and username match pass the token to save in the session storage
-        res.json(accessToken)
+        res.json({accessToken, username : username, id : user.id })
     })
 
     // we need this to avoid bypassing the token so only valid token allowed

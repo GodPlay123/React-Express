@@ -24,7 +24,17 @@ router.post('/', validateToken, async (req, res) => {
 
     await Comments.create(comment)//call sequelize function
     res.json(comment)
-
 })
+    
+// the path was commentId as the comment we need to delete
+router.delete('/:commentId', validateToken, async ( req, res) => {
+    const commentId = req.params.commentId
+    Comments.destroy({where : {
+        id : commentId
+    }})
+
+    res.json("DELETED SUCCESSFULLY")
+})
+
 
 module.exports = router;
