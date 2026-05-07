@@ -24,8 +24,14 @@ module.exports = (sequelize, DataTypes) => {
         // Comments name from Comments.js and onDelete so once the post delte all the comment delete
         Posts.hasMany(models.Comments, {
             onDelete: "cascade", 
+        })        
+        
+        Posts.hasMany(models.Likes, {
+            onDelete: "cascade", 
         })
     }
+
+    
 
     return Posts;
 }

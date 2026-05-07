@@ -17,6 +17,10 @@ app.use("/comments", commentRouter)
 const usersRouter = require('./routes/Users')
 app.use("/auth", usersRouter)
 
+const likesRouter = require('./routes/Likes')
+app.use("/likes", likesRouter)
+
+
 app.listen(3001, () => { 
     console.log('server running on port 3001');
 });

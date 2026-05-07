@@ -14,12 +14,12 @@ module.exports = (sequelize, DataTypes) => {
         }
     })
 
-    // Users.associate = (models) => {
-    //     // Comments name from Comments.js and onDelete so once the post delte all the comment delete
-    //     Users.hasMany(models.Posts, {
-    //         onDelete: "cascade", 
-    //     })
-    // }
+    Users.associate = (models) => {
+        // Likes name from Likes.js and onDelete so once the post delte all the Likes delete
+        Users.hasMany(models.Likes, {
+            onDelete: "cascade", 
+        })
+    }
 
     return Users;
 }

@@ -2,12 +2,12 @@ const express = require('express');
 const router = express.Router();
 
 //To get the data from models where the table was saved
-const { Posts } = require('../models');
+const { Posts, Likes } = require('../models');
 
 router.get('/', async (req, res) => {
     
     //like select all in query tp get all the data
-    const listOfPosts = await Posts.findAll()
+    const listOfPosts = await Posts.findAll({ include : [Likes]})
     res.json(listOfPosts)
 
 });
